@@ -48,6 +48,23 @@ nav .wrap{max-width:calc(1240px + 2 * max(5vw,16px));display:flex;flex-wrap:wrap
 nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px}
 nav ul a{text-decoration:none;padding:6px 0;display:inline-block}
 nav ul a:hover{color:var(--camel)}
+.ntel,.nbtn{display:none}
+@media(max-width:720px){
+nav .wrap{flex-wrap:nowrap;gap:16px;padding:12px max(5vw,16px)}
+.logo img{height:36px}
+.ntel{display:inline-block;margin-left:auto;color:var(--light);text-decoration:none;font-size:15px;white-space:nowrap}
+.nbtn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:40px;height:40px;padding:9px 8px;background:none;border:0;cursor:pointer;flex:none}
+.nbtn span{display:block;height:2px;background:var(--light);transition:transform .2s,opacity .2s}
+nav.open .nbtn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.open .nbtn span:nth-child(2){opacity:0}
+nav.open .nbtn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--esp);padding:4px max(5vw,16px) 16px;border-top:1px solid color-mix(in srgb,var(--light) 20%,transparent);font-size:17px}
+nav.open ul{display:flex}
+nav ul li{border-bottom:1px solid color-mix(in srgb,var(--light) 12%,transparent)}
+nav ul a{display:block;padding:14px 0}
+.hero .frame{order:-1}
+}
+@media(max-width:380px){.ntel{font-size:13px}}
 
 /* hero */
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
@@ -258,7 +275,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="img/logo-light.svg" alt="Nové Concepts"></a>
-  <ul>
+  <a class="ntel" href="tel:+31616503630">06 16 50 36 30</a>
+  <button class="nbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <ul id="menu">
     <li><a href="#over">Over mij</a></li>
     <li><a href="#aanbod">Werkwijze</a></li>
     <li><a href="#interim">Mijn werk</a></li>
@@ -514,6 +533,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </div></footer>
 
 <script>
+(function(){
+  var nav=document.querySelector('nav'),b=nav.querySelector('.nbtn');
+  function set(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}
+  b.onclick=function(){set(!nav.classList.contains('open'))};
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
 document.querySelectorAll('.slider').forEach(function(sl){
   var tr=sl.querySelector('.track'),sl_=tr.children,dots=sl.querySelectorAll('.sdots button'),cnt=sl.querySelector('.scount b'),pv=sl.querySelector('.sprev'),nx=sl.querySelector('.snext');
   function idx(){return Math.round(tr.scrollLeft/tr.clientWidth)}
